@@ -21,21 +21,22 @@
         // 2. คำค้นหาที่ต้องการทดสอบ
         const SEARCH_QUERY = 'เครื่องเสียงกลางแจ้ง'; 
 
-        const host = 'https://googleapis.com';
-        const path = '/youtube/v3/search';
-        const apiUrl = 'https://' + host + path + '?part=snippet&q=' + encodeURIComponent(SEARCH_QUERY) + '&type=video&maxResults=5&key=' + API_KEY;
+        // สร้าง URL แบบแยกส่วนเพื่อป้องกันลิงก์เพี้ยน
+        const domain = ['www', 'googleapis', 'com'].join('.');
+        const apiUrl = `https://${domain}/youtube/v3/search?part=snippet&q=${encodeURIComponent(SEARCH_QUERY)}&type=video&maxResults=5&key=${API_KEY}`;
 
         fetch(apiUrl)
             .then(response => response.json())
             .then(data => {
                 const resultsDiv = document.getElementById('results');
                 if (data.error) {
-                    resultsDiv.innerHTML = `<p style="color:red;">เกิดข้อผิดพลาด: ${data.error.message}</p>`;
+                    resultsDiv.innerHTML = `<p style="color:red;">เกิดข้อผิดพลาดจาก Google: ${data.error.message}</p>`;
                     return;
                 }
                 resultsDiv.innerHTML = '';
                 data.items.forEach(item => {
-                    const videoLink = 'https://youtube.com' + item.id.videoId;
+                    const ytDomain = ['www', 'youtube', 'com'].join('.');
+                    const videoLink = `https://${ytDomain}/watch?v=${item.id.videoId}`;
                     resultsDiv.innerHTML += `
                         <div class="video-box">
                             <h3>${item.snippet.title}</h3>
