@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win AsiaPro Audio - ระบบเสียงกลางแจ้งและคาราโอเกะระดับมืออาชีพ</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3d060;
+            --bg-dark: #0a0a0a;
+            --bg-card: #161616;
+            --text-main: #f5f5f5;
+            --text-muted: #a0a0a0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+
+        /* แถบเมนูด้านบน */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10, 10, 10, 0.92); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-decoration: none; }
+        .logo span { color: #fff; font-weight: 400; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* ส่วนแบนเนอร์หลัก (Hero) */
+        .hero {
+            background: radial-gradient(circle at center, #241e0d 0%, #0a0a0a 75%);
+            padding: 90px 20px 80px; text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .badge {
+            display: inline-block; padding: 6px 16px; border-radius: 50px;
+            background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold);
+            color: var(--gold-light); font-size: 13px; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: #fff; margin-bottom: 15px; line-height: 1.2; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { color: var(--text-muted); font-size: clamp(15px, 2vw, 18px); max-width: 680px; margin: 0 auto 35px; font-weight: 300; }
+
+        /* ปุ่มกด */
+        .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .btn {
+            padding: 14px 28px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; font-size: 15px; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, #b59020 100%); color: #000; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); }
+        .btn-outline { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+
+        /* ส่วนเนื้อหา */
+        .container { max-width: 1100px; margin: 70px auto; padding: 0 20px; }
+        .section-header { text-align: center; margin-bottom: 45px; }
+        .section-header h2 { font-size: 28px; color: var(--gold); margin-bottom: 10px; }
+        .section-header p { color: var(--text-muted); font-size: 15px; }
+
+        /* การ์ดบริการ */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card {
+            background: var(--bg-card); border: 1px solid #262626; border-radius: 14px;
+            padding: 32px 25px; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold); transform: scaleX(0); transition: transform 0.3s ease;
+        }
+        .card:hover { border-color: rgba(212, 175, 55, 0.4); transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .card:hover::before { transform: scaleX(1); }
+        .icon-box {
+            width: 54px; height: 54px; border-radius: 12px; background: rgba(212, 175, 55, 0.1);
+            display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px;
+        }
+        .card h3 { color: #fff; font-size: 20px; margin-bottom: 12px; }
+        .card p { color: var(--text-muted); font-size: 14.5px; font-weight: 300; }
+
+        /* กล่องติดต่อด่วน */
+        .contact-box {
+            background: linear-gradient(135deg, #1b1811 0%, #121212 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 16px;
+            padding: 45px 25px; text-align: center; margin-top: 60px;
+        }
+        .contact-box h2 { color: var(--gold); font-size: 26px; margin-bottom: 12px; }
+        .contact-box p { color: #ccc; margin-bottom: 28px; font-size: 15px; }
+        .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .btn-line { background: #06c755; color: #fff; }
+        .btn-line:hover { background: #05b34c; transform: translateY(-2px); }
+        .btn-fb { background: #1877f2; color: #fff; }
+        .btn-fb:hover { background: #1565d8; transform: translateY(-2px); }
+        .btn-yt { background: #ff0000; color: #fff; }
+        .btn-yt:hover { background: #d90000; transform: translateY(-2px); }
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center; padding: 30px 20px; color: #666; font-size: 13px;
+            border-top: 1px solid #1e1e1e; margin-top: 70px;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hero { padding: 60px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">WIN <span>ASIAPRO AUDIO</span></a>
+        <div class="nav-links">
+            <a href="#services">บริการของเรา</a>
+            <a href="#contact">ติดต่อสอบถาม</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">PROFESSIONAL SOUND & KARAOKE SYSTEM</div>
+        <h1>ยกระดับพลังเสียงระดับมืออาชีพ<br>กับ <span>Win AsiaPro Audio</span></h1>
+        <p>ศูนย์รวมอุปกรณ์เครื่องเสียงกลางแจ้ง ตู้ลำโพง เพาเวอร์แอมป์ มิกเซอร์ และระบบคาราโอเกะครบวงจร พร้อมบริการออกแบบและปรับจูนเสียงโดยผู้เชี่ยวชาญ</p>
+        <div class="btn-group">
+            <a href="#contact" class="btn btn-gold">ติดต่อสอบถาม / ขอใบเสนอราคา</a>
+            <a href="#services" class="btn btn-outline">ดูบริการทั้งหมด</a>
+        </div>
+    </section>
+
+    <div class="container" id="services">
+        <div class="section-header">
+            <h2>บริการของเรา</h2>
+            <p>ครบจบในที่เดียว ตั้งแต่ออกแบบระบบ จัดชุดอุปกรณ์ ไปจนถึงบริการหลังการขาย</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon-box">🔊</div>
+                <h3>ระบบเสียงกลางแจ้ง & อีเวนต์</h3>
+                <p>จัดชุดเครื่องเสียงงานกลางแจ้ง เวทีคอนเสิร์ต งานบวช งานแต่ง และเครื่องเสียงติดรถยนต์ พร้อมคำนวณกำลังวัตต์ให้แมตช์ลงตัว</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🎤</div>
+                <h3>ระบบคาราโอเกะครบวงจร</h3>
+                <p>ติดตั้งชุดคาราโอเกะสำหรับบ้าน ร้านอาหาร และห้องจัดเลี้ยง ภาพคมชัด เสียงร้องใส ค้นหาเพลงผ่านมือถือได้สะดวก</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🎛️</div>
+                <h3>ติดตั้งและปรับจูนระบบเสียง</h3>
+                <p>บริการติดตั้งระบบเสียงห้องประชุม วัด โรงเรียน และร้านอาหาร พร้อมตรวจเช็ก ซ่อมบำรุง และจูนเสียงด้วยเครื่องมือมาตรฐาน</p>
+            </div>
+        </div>
+
+        <div class="contact-box" id="contact">
+            <h2>ติดต่อ Win AsiaPro Audio</h2>
+            <p>ปรึกษาฟรี! แจ้งงบประมาณหรือลักษณะงานที่ต้องการ ทีมงานพร้อมแนะนำชุดเครื่องเสียงที่คุ้มค่าที่สุดให้คุณ</p>
+            <div class="social-links">
+                <a href="https://line.me" target="_blank" class="btn btn-line">💬 แชตผ่าน LINE</a>
+                <a href="https://facebook.com" target="_blank" class="btn btn-fb">📘 เพจ Facebook</a>
+                <a href="https://youtube.com" target="_blank" class="btn btn-yt">▶️ ช่อง YouTube</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Win AsiaPro Audio. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
