@@ -21,7 +21,9 @@
         // 2. คำค้นหาที่ต้องการทดสอบ
         const SEARCH_QUERY = 'เครื่องเสียงกลางแจ้ง'; 
 
-        const apiUrl = 'https://googleapis.com' + encodeURIComponent(SEARCH_QUERY) + '&type=video&maxResults=5&key=' + API_KEY;
+        const host = 'https://googleapis.com';
+        const path = '/youtube/v3/search';
+        const apiUrl = 'https://' + host + path + '?part=snippet&q=' + encodeURIComponent(SEARCH_QUERY) + '&type=video&maxResults=5&key=' + API_KEY;
 
         fetch(apiUrl)
             .then(response => response.json())
