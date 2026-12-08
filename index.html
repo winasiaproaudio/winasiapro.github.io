@@ -46,24 +46,27 @@
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
+
+        /* กรอบวงกลมจัดตำแหน่งรูปโปรไฟล์ให้พอดี */
         .avatar-wrapper {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 16px;
+            width: 145px;
+            height: 145px;
+            margin: 0 auto 18px;
             border-radius: 50%;
-            padding: 3px;
+            padding: 4px;
             background: linear-gradient(135deg, var(--orange) 0%, #ff2a00 100%);
-            box-shadow: 0 0 28px rgba(255, 94, 26, 0.5);
+            box-shadow: 0 0 30px rgba(255, 94, 26, 0.55);
         }
         .avatar-wrapper img {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            object-position: center top;
+            object-position: center 22%; /* จัดกึ่งกลางพอดีให้เห็นทั้งใบหน้าและโลโก้บนเสื้อ */
             display: block;
             background: #1c1c21;
         }
+
         .name { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 4px; }
         .role { font-size: 13.5px; color: var(--orange); font-weight: 600; letter-spacing: 0.8px; }
         .company { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-weight: 300; }
@@ -168,7 +171,7 @@
     <div class="vcard">
         <div class="card-header">
             <div class="avatar-wrapper">
-                <!-- เปลี่ยนชื่อไฟล์ profile.png ให้ตรงกับชื่อไฟล์รูปที่อัปโหลดบน GitHub -->
+                <!-- อัปโหลดรูปขึ้น GitHub และตั้งชื่อไฟล์ว่า profile.png -->
                 <img src="profile.png" alt="คุณวิน - Win AsiaPro Audio">
             </div>
             <h1 class="name">คุณวิน (Win)</h1>
