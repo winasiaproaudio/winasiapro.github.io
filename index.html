@@ -3,172 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Win AsiaPro Audio - ระบบเสียงกลางแจ้งและคาราโอเกะระดับมืออาชีพ</title>
+    <title>Win AsiaPro Audio | ระบบเสียงสตูดิโอและอุปกรณ์มืออาชีพ</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
+            --bg-main: #09090b;
+            --bg-surface: #141417;
+            --bg-card: #1c1c21;
             --gold: #d4af37;
-            --gold-light: #f3d060;
-            --bg-dark: #0a0a0a;
-            --bg-card: #161616;
-            --text-main: #f5f5f5;
-            --text-muted: #a0a0a0;
+            --gold-hover: #f3d060;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
-        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
 
         /* แถบเมนูด้านบน */
         nav {
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
             position: sticky; top: 0; z-index: 100;
-            background: rgba(10, 10, 10, 0.92); backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 5%;
+            display: flex; justify-content: space-between; align-items: center;
         }
-        .logo { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-decoration: none; }
-        .logo span { color: #fff; font-weight: 400; }
-        .nav-links { display: flex; gap: 25px; }
-        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 14px; transition: 0.2s; }
-        .nav-links a:hover { color: var(--gold); }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand-text { font-size: 21px; font-weight: 700; color: #fff; letter-spacing: 0.8px; }
+        .brand-text span { color: var(--gold); }
+        
+        .nav-actions { display: flex; align-items: center; gap: 24px; }
+        .nav-actions a.link { text-decoration: none; color: var(--text-muted); font-size: 14px; transition: 0.2s; }
+        .nav-actions a.link:hover { color: var(--gold); }
+        .nav-call {
+            background: linear-gradient(135deg, var(--gold) 0%, #b59020 100%);
+            color: #000; padding: 9px 20px; border-radius: 50px;
+            text-decoration: none; font-size: 13.5px; font-weight: 600;
+            transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .nav-call:hover { background: var(--gold-hover); transform: translateY(-1px); }
 
-        /* ส่วนแบนเนอร์หลัก (Hero) */
+        /* ส่วนแบนเนอร์หลัก (Dark Hero) */
         .hero {
-            background: radial-gradient(circle at center, #241e0d 0%, #0a0a0a 75%);
-            padding: 90px 20px 80px; text-align: center;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            background: radial-gradient(circle at top right, #262010 0%, var(--bg-main) 65%);
+            padding: 75px 5%;
+            border-bottom: 1px solid var(--border);
         }
-        .badge {
-            display: inline-block; padding: 6px 16px; border-radius: 50px;
-            background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold);
-            color: var(--gold-light); font-size: 13px; margin-bottom: 20px;
+        .hero-container {
+            max-width: 1150px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 45px; align-items: center;
         }
-        .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: #fff; margin-bottom: 15px; line-height: 1.2; }
+        .hero-tag {
+            display: inline-block; background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold); padding: 5px 15px; border-radius: 50px; font-size: 12.5px; margin-bottom: 18px;
+        }
+        .hero h1 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; line-height: 1.25; margin-bottom: 18px; color: #fff; }
         .hero h1 span { color: var(--gold); }
-        .hero p { color: var(--text-muted); font-size: clamp(15px, 2vw, 18px); max-width: 680px; margin: 0 auto 35px; font-weight: 300; }
-
-        /* ปุ่มกด */
-        .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
-        .btn {
-            padding: 14px 28px; border-radius: 8px; text-decoration: none;
-            font-weight: 600; font-size: 15px; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;
+        .hero p { color: var(--text-muted); font-size: 15.5px; font-weight: 300; margin-bottom: 30px; }
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn-primary {
+            background: var(--gold); color: #000; padding: 13px 28px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 14.5px; transition: 0.2s;
         }
-        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, #b59020 100%); color: #000; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); }
-        .btn-outline { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
-        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+        .btn-primary:hover { background: var(--gold-hover); transform: translateY(-2px); }
+        .btn-ghost {
+            border: 1px solid var(--border); background: var(--bg-surface); color: #fff; padding: 13px 26px; border-radius: 8px;
+            text-decoration: none; font-size: 14.5px; transition: 0.2s;
+        }
+        .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+        .hero-box {
+            background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 30px; box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+        .hero-box h3 { color: var(--gold); font-size: 18px; margin-bottom: 15px; }
+        .spec-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .spec-list li {
+            display: flex; align-items: center; gap: 12px; font-size: 14px; color: #e4e4e7;
+            padding-bottom: 12px; border-bottom: 1px solid var(--border);
+        }
+        .spec-list li:last-child { border-bottom: none; padding-bottom: 0; }
 
-        /* ส่วนเนื้อหา */
-        .container { max-width: 1100px; margin: 70px auto; padding: 0 20px; }
-        .section-header { text-align: center; margin-bottom: 45px; }
-        .section-header h2 { font-size: 28px; color: var(--gold); margin-bottom: 10px; }
-        .section-header p { color: var(--text-muted); font-size: 15px; }
+        /* ส่วนแสดงสินค้า */
+        .container { max-width: 1150px; margin: 70px auto; padding: 0 5%; }
+        .section-top { margin-bottom: 28px; }
+        .section-top h2 { font-size: 28px; color: #fff; font-weight: 700; margin-bottom: 6px; }
+        .section-top h2 span { color: var(--gold); }
+        .section-top p { color: var(--text-muted); font-size: 14.5px; }
 
-        /* การ์ดบริการ */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        /* ปุ่มกรองหมวดหมู่ */
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .filter-btn {
+            background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted);
+            padding: 8px 20px; border-radius: 50px; font-size: 13.5px; cursor: pointer; transition: 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold); color: #000; border-color: var(--gold); font-weight: 600;
+        }
+
+        .product-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px;
+        }
         .card {
-            background: var(--bg-card); border: 1px solid #262626; border-radius: 14px;
-            padding: 32px 25px; transition: all 0.3s ease; position: relative; overflow: hidden;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 24px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between;
         }
-        .card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-            background: var(--gold); transform: scaleX(0); transition: transform 0.3s ease;
+        .card:hover { transform: translateY(-5px); border-color: rgba(212, 175, 55, 0.5); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+        .card-icon {
+            width: 48px; height: 48px; border-radius: 10px; background: rgba(212, 175, 55, 0.1);
+            display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px;
         }
-        .card:hover { border-color: rgba(212, 175, 55, 0.4); transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-        .card:hover::before { transform: scaleX(1); }
-        .icon-box {
-            width: 54px; height: 54px; border-radius: 12px; background: rgba(212, 175, 55, 0.1);
-            display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px;
+        .card-cat { font-size: 11.5px; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.8px; }
+        .card-title { font-size: 18px; font-weight: 600; color: #fff; margin: 6px 0 10px; }
+        .card-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; font-weight: 300; }
+        .card-btn {
+            display: block; text-align: center; background: var(--bg-surface); color: #fff; border: 1px solid var(--border);
+            padding: 10px; border-radius: 8px; text-decoration: none; font-size: 13.5px; transition: 0.2s;
         }
-        .card h3 { color: #fff; font-size: 20px; margin-bottom: 12px; }
-        .card p { color: var(--text-muted); font-size: 14.5px; font-weight: 300; }
+        .card-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 600; }
 
-        /* กล่องติดต่อด่วน */
-        .contact-box {
-            background: linear-gradient(135deg, #1b1811 0%, #121212 100%);
-            border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 16px;
-            padding: 45px 25px; text-align: center; margin-top: 60px;
+        /* กล่องติดต่อคุณวิน */
+        .contact-section {
+            background: linear-gradient(135deg, #18181b 0%, #101012 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 16px;
+            padding: 45px; margin-top: 80px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 35px; align-items: center;
         }
-        .contact-box h2 { color: var(--gold); font-size: 26px; margin-bottom: 12px; }
-        .contact-box p { color: #ccc; margin-bottom: 28px; font-size: 15px; }
-        .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
-        .btn-line { background: #06c755; color: #fff; }
-        .btn-line:hover { background: #05b34c; transform: translateY(-2px); }
-        .btn-fb { background: #1877f2; color: #fff; }
-        .btn-fb:hover { background: #1565d8; transform: translateY(-2px); }
-        .btn-yt { background: #ff0000; color: #fff; }
-        .btn-yt:hover { background: #d90000; transform: translateY(-2px); }
+        .contact-info h3 { font-size: 26px; color: #fff; margin-bottom: 10px; }
+        .contact-info h3 span { color: var(--gold); }
+        .contact-info p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 22px; }
+        .info-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .info-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #e4e4e7; }
+        .info-list a { color: var(--gold); text-decoration: none; font-weight: 500; }
+        .info-list a:hover { text-decoration: underline; }
+        
+        .contact-card {
+            background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px;
+            padding: 28px; text-align: center;
+        }
+        .contact-card h4 { font-size: 19px; color: #fff; margin-bottom: 6px; }
+        .contact-card span { display: block; font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; }
+        .contact-card .btn-primary { display: block; width: 100%; margin-bottom: 12px; }
+        .contact-card .btn-ghost { display: block; width: 100%; }
 
-        /* ส่วนท้ายเว็บ */
         footer {
-            text-align: center; padding: 30px 20px; color: #666; font-size: 13px;
-            border-top: 1px solid #1e1e1e; margin-top: 70px;
+            text-align: center; padding: 30px 5%; color: #71717a; font-size: 13px;
+            border-top: 1px solid var(--border); margin-top: 70px;
         }
 
-        @media (max-width: 600px) {
-            .nav-links { display: none; }
-            .hero { padding: 60px 15px; }
+        @media (max-width: 850px) {
+            .hero-container, .contact-section { grid-template-columns: 1fr; }
+            .nav-actions a.link { display: none; }
+            .contact-section { padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <a href="#" class="logo">WIN <span>ASIAPRO AUDIO</span></a>
-        <div class="nav-links">
-            <a href="#services">บริการของเรา</a>
-            <a href="#contact">ติดต่อสอบถาม</a>
+        <a href="#" class="brand">
+            <div class="brand-text">WIN <span>ASIAPRO AUDIO</span></div>
+        </a>
+        <div class="nav-actions">
+            <a href="#products" class="link">หมวดหมู่สินค้า</a>
+            <a href="#contact" class="link">ติดต่อสอบถาม</a>
+            <a href="tel:+66899224706" class="nav-call">📞 089-922-4706 (คุณวิน)</a>
         </div>
     </nav>
 
     <section class="hero">
-        <div class="badge">PROFESSIONAL SOUND & KARAOKE SYSTEM</div>
-        <h1>ยกระดับพลังเสียงระดับมืออาชีพ<br>กับ <span>Win AsiaPro Audio</span></h1>
-        <p>ศูนย์รวมอุปกรณ์เครื่องเสียงกลางแจ้ง ตู้ลำโพง เพาเวอร์แอมป์ มิกเซอร์ และระบบคาราโอเกะครบวงจร พร้อมบริการออกแบบและปรับจูนเสียงโดยผู้เชี่ยวชาญ</p>
-        <div class="btn-group">
-            <a href="#contact" class="btn btn-gold">ติดต่อสอบถาม / ขอใบเสนอราคา</a>
-            <a href="#services" class="btn btn-outline">ดูบริการทั้งหมด</a>
-        </div>
-    </section>
-
-    <div class="container" id="services">
-        <div class="section-header">
-            <h2>บริการของเรา</h2>
-            <p>ครบจบในที่เดียว ตั้งแต่ออกแบบระบบ จัดชุดอุปกรณ์ ไปจนถึงบริการหลังการขาย</p>
-        </div>
-
-        <div class="grid">
-            <div class="card">
-                <div class="icon-box">🔊</div>
-                <h3>ระบบเสียงกลางแจ้ง & อีเวนต์</h3>
-                <p>จัดชุดเครื่องเสียงงานกลางแจ้ง เวทีคอนเสิร์ต งานบวช งานแต่ง และเครื่องเสียงติดรถยนต์ พร้อมคำนวณกำลังวัตต์ให้แมตช์ลงตัว</p>
+        <div class="hero-container">
+            <div>
+                <div class="hero-tag">DARK STUDIO & PRO AUDIO SOLUTIONS</div>
+                <h1>ยกระดับระบบเสียงสตูดิโอ<br>ด้วยอุปกรณ์<span>ระดับมืออาชีพ</span></h1>
+                <p>คัดสรรลำโพงมอนิเตอร์ ออดิโออินเตอร์เฟซ ไมโครโฟน โปรเจกเตอร์ และเก้าอี้เพื่อสุขภาพสำหรับห้องทำงานและสตูดิโอ พร้อมคำแนะนำโดยผู้เชี่ยวชาญ</p>
+                <div class="hero-btns">
+                    <a href="#products" class="btn-primary">สำรวจสินค้าแนะนำ</a>
+                    <a href="#contact" class="btn-ghost">ติดต่อคุณวินโดยตรง</a>
+                </div>
             </div>
-
-            <div class="card">
-                <div class="icon-box">🎤</div>
-                <h3>ระบบคาราโอเกะครบวงจร</h3>
-                <p>ติดตั้งชุดคาราโอเกะสำหรับบ้าน ร้านอาหาร และห้องจัดเลี้ยง ภาพคมชัด เสียงร้องใส ค้นหาเพลงผ่านมือถือได้สะดวก</p>
-            </div>
-
-            <div class="card">
-                <div class="icon-box">🎛️</div>
-                <h3>ติดตั้งและปรับจูนระบบเสียง</h3>
-                <p>บริการติดตั้งระบบเสียงห้องประชุม วัด โรงเรียน และร้านอาหาร พร้อมตรวจเช็ก ซ่อมบำรุง และจูนเสียงด้วยเครื่องมือมาตรฐาน</p>
-            </div>
-        </div>
-
-        <div class="contact-box" id="contact">
-            <h2>ติดต่อ Win AsiaPro Audio</h2>
-            <p>ปรึกษาฟรี! แจ้งงบประมาณหรือลักษณะงานที่ต้องการ ทีมงานพร้อมแนะนำชุดเครื่องเสียงที่คุ้มค่าที่สุดให้คุณ</p>
-            <div class="social-links">
-                <a href="https://line.me" target="_blank" class="btn btn-line">💬 แชตผ่าน LINE</a>
-                <a href="https://facebook.com" target="_blank" class="btn btn-fb">📘 เพจ Facebook</a>
-                <a href="https://youtube.com" target="_blank" class="btn btn-yt">▶️ ช่อง YouTube</a>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        &copy; 2026 Win AsiaPro Audio. All Rights Reserved.
-    </footer>
-
-</body>
-</html>
+            <div class="hero-box">
+                <h3>ทำไมต้องเลือก Win AsiaPro Audio</h3>
+                <ul class="spec-list">
+                    <li>🎙️ <strong>Studio Standard:</strong> อุปกรณ์มาตรฐานสตูดิโอระดับโลก</li>
