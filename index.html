@@ -47,10 +47,10 @@
             border-bottom: 1px solid var(--border);
         }
 
-        /* กรอบวงกลมจัดตำแหน่งรูปโปรไฟล์ให้พอดี */
+        /* กรอบวงกลมสำหรับรูปโปรไฟล์วงกลม */
         .avatar-wrapper {
-            width: 145px;
-            height: 145px;
+            width: 150px;
+            height: 150px;
             margin: 0 auto 18px;
             border-radius: 50%;
             padding: 4px;
@@ -62,7 +62,7 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            object-position: center 22%; /* จัดกึ่งกลางพอดีให้เห็นทั้งใบหน้าและโลโก้บนเสื้อ */
+            object-position: center center;
             display: block;
             background: #1c1c21;
         }
@@ -171,7 +171,7 @@
     <div class="vcard">
         <div class="card-header">
             <div class="avatar-wrapper">
-                <!-- อัปโหลดรูปขึ้น GitHub และตั้งชื่อไฟล์ว่า profile.png -->
+                <!-- แก้ชื่อไฟล์ให้ตรงกับไฟล์รูปที่คุณอัปโหลดขึ้น GitHub -->
                 <img src="profile.png" alt="คุณวิน - Win AsiaPro Audio">
             </div>
             <h1 class="name">คุณวิน (Win)</h1>
