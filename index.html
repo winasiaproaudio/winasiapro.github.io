@@ -3,10 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WinAsia Pro Audio</title>
+    <title>WinAsia Pro Audio - YouTube Test</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .video-box { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+        img { max-width: 100%; border-radius: 5px; }
+    </style>
 </head>
 <body>
-    <h1>ยินดีต้อนรับสู่ WinAsia Pro Audio</h1>
-    <p>เว็บไซต์กำลังออนไลน์แล้ว!</p>
+    <h1>ทดสอบดึงวิดีโอจาก YouTube API</h1>
+    <div id="results">กำลังโหลดข้อมูล...</div>
+
+    <script>
+        // 1. นำ API Key ของคุณมาวางแทนที่ข้อความด้านล่าง (ให้อยู่ในเครื่องหมายคำพูด)
+        const API_KEY = 'AIzaSyDanCAKVfg4Pkz8KQ2fbe4CV_unSXp1HIg'; 
+        
+        // 2. คำค้นหาที่ต้องการทดสอบ (เปลี่ยนได้ตามต้องการ)
+        const SEARCH_QUERY = 'เครื่องเสียงกลางแจ้ง'; 
+
+        fetch(`https://googleapis.com{encodeURIComponent(SEARCH_QUERY)}&type=video&maxResults=5&key=${API_KEY}`)
+            .then(response => response.json())
+            .then(data => {
+                const resultsDiv = document.getElementById('results');
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p style="color:red;">เกิดข้อผิดพลาด: ${data.error.message}</p>`;
+                    return;
+                }
+                resultsDiv.innerHTML = '';
+                data.items.forEach(item => {
+                    resultsDiv.innerHTML += `
+                        <div class="video-box">
+                            <h3>${item.snippet.title}</h3>
+                            <img src="${item.snippet.thumbnails.medium.url}" alt="Thumbnail">
+                            <p><a href="https://youtube.com{item.id.videoId}" target="_blank">ดูวิดีโอบน YouTube</a></p>
+                        </div>
+                    `;
+                });
+            })
+            .catch(err => {
+                document.getElementById('results').innerHTML = `<p style="color:red;">เชื่อมต่อไม่สำเร็จ: ${err}</p>`;
+            });
+    </script>
 </body>
 </html>
