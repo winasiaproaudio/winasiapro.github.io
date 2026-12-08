@@ -18,10 +18,12 @@
         // 1. นำ API Key ของคุณมาวางแทนที่ข้อความด้านล่าง (ให้อยู่ในเครื่องหมายคำพูด)
         const API_KEY = 'AIzaSyDanCAKVfg4Pkz8KQ2fbe4CV_unSXp1HIg'; 
         
-        // 2. คำค้นหาที่ต้องการทดสอบ (เปลี่ยนได้ตามต้องการ)
+        // 2. คำค้นหาที่ต้องการทดสอบ
         const SEARCH_QUERY = 'เครื่องเสียงกลางแจ้ง'; 
 
-        fetch(`https://googleapis.com{encodeURIComponent(SEARCH_QUERY)}&type=video&maxResults=5&key=${API_KEY}`)
+        const apiUrl = 'https://googleapis.com' + encodeURIComponent(SEARCH_QUERY) + '&type=video&maxResults=5&key=' + API_KEY;
+
+        fetch(apiUrl)
             .then(response => response.json())
             .then(data => {
                 const resultsDiv = document.getElementById('results');
@@ -31,11 +33,12 @@
                 }
                 resultsDiv.innerHTML = '';
                 data.items.forEach(item => {
+                    const videoLink = 'https://youtube.com' + item.id.videoId;
                     resultsDiv.innerHTML += `
                         <div class="video-box">
                             <h3>${item.snippet.title}</h3>
                             <img src="${item.snippet.thumbnails.medium.url}" alt="Thumbnail">
-                            <p><a href="https://youtube.com{item.id.videoId}" target="_blank">ดูวิดีโอบน YouTube</a></p>
+                            <p><a href="${videoLink}" target="_blank">ดูวิดีโอบน YouTube</a></p>
                         </div>
                     `;
                 });
