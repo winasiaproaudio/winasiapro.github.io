@@ -3,169 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WinAsia Pro Audio - คลังวิดีโอและรีวิวเครื่องเสียง</title>
+    <title>Win AsiaPro Audio - ระบบเสียงกลางแจ้งและคาราโอเกะ</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #121212; color: #f5f5f5; }
+        body { background-color: #111111; color: #f5f5f5; line-height: 1.6; }
         
-        /* ส่วนหัวเว็บ */
+        /* ส่วนหัวแบนเนอร์ */
         header {
-            background: linear-gradient(135deg, #1f1f1f 0%, #0a0a0a 100%);
-            border-bottom: 2px solid #d4af37;
-            padding: 25px 20px;
+            background: linear-gradient(135deg, #1f1f1f 0%, #090909 100%);
+            border-bottom: 3px solid #d4af37;
+            padding: 50px 20px;
             text-align: center;
         }
-        header h1 { color: #d4af37; font-size: 28px; letter-spacing: 1px; margin-bottom: 8px; }
-        header p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+        header h1 { color: #d4af37; font-size: 32px; letter-spacing: 1.5px; margin-bottom: 10px; }
+        header p { color: #cccccc; font-size: 16px; max-width: 600px; margin: 0 auto 25px; }
 
-        /* ช่องค้นหา */
-        .search-box { display: flex; justify-content: center; max-width: 600px; margin: 0 auto; gap: 10px; }
-        .search-box input {
-            flex: 1; padding: 12px 15px; border-radius: 6px; border: 1px solid #333;
-            background: #222; color: #fff; font-size: 16px; outline: none;
+        /* ปุ่มช่องทางติดต่อ */
+        .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .btn {
+            padding: 12px 25px; border-radius: 8px; text-decoration: none;
+            font-weight: bold; font-size: 15px; transition: 0.2s; display: inline-block;
         }
-        .search-box input:focus { border-color: #d4af37; }
-        .search-box button {
-            padding: 12px 24px; border-radius: 6px; border: none; background: #d4af37;
-            color: #000; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.2s;
-        }
-        .search-box button:hover { background: #f0c84b; }
+        .btn-gold { background: #d4af37; color: #000; }
+        .btn-gold:hover { background: #f0c84b; }
+        .btn-line { background: #06c755; color: #fff; }
+        .btn-line:hover { background: #05b34c; }
+        .btn-fb { background: #1877f2; color: #fff; }
+        .btn-fb:hover { background: #166fe5; }
 
-        /* ตารางแสดงวิดีโอ */
-        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+        /* ส่วนบริการ */
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .section-title { text-align: center; color: #d4af37; font-size: 24px; margin-bottom: 25px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card {
+            background: #1a1a1a; border: 1px solid #2c2c2c; border-radius: 10px;
+            padding: 25px; text-align: center; transition: 0.2s;
         }
-        .video-card {
-            background: #1e1e1e; border-radius: 10px; overflow: hidden;
-            border: 1px solid #2c2c2c; transition: transform 0.2s, border-color 0.2s; cursor: pointer;
-        }
-        .video-card:hover { transform: translateY(-5px); border-color: #d4af37; }
-        .video-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
-        .video-info { padding: 15px; }
-        .video-info h3 { font-size: 15px; line-height: 1.4; margin-bottom: 8px; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .video-info span { font-size: 12px; color: #d4af37; }
+        .card:hover { border-color: #d4af37; transform: translateY(-4px); }
+        .card h3 { color: #d4af37; margin-bottom: 10px; font-size: 18px; }
+        .card p { color: #bbb; font-size: 14px; }
 
-        /* หน้าต่างเล่นวิดีโอ (Popup) */
-        .modal {
-            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
-            width: 100%; height: 100%; background-color: rgba(0,0,0,0.85);
-            justify-content: center; align-items: center; padding: 20px;
-        }
-        .modal-content { position: relative; width: 100%; max-width: 850px; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid #d4af37; }
-        .close-btn {
-            position: absolute; top: 10px; right: 15px; color: #fff; font-size: 30px;
-            font-weight: bold; cursor: pointer; z-index: 10; background: rgba(0,0,0,0.6);
-            width: 40px; height: 40px; text-align: center; line-height: 36px; border-radius: 50%;
-        }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-
-        #status { text-align: center; color: #aaa; margin: 20px 0; }
+        footer { text-align: center; padding: 25px; color: #666; font-size: 13px; border-top: 1px solid #222; margin-top: 40px; }
     </style>
 </head>
 <body>
 
     <header>
         <h1>WIN ASIAPRO AUDIO</h1>
-        <p>คลังวิดีโอ รีวิว และทดสอบระบบเสียงกลางแจ้งระดับมืออาชีพ</p>
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="ค้นหาวิดีโอ เช่น เครื่องเสียงกลางแจ้ง, ตู้ลำโพง..." value="WinAsia Pro Audio">
-            <button onclick="searchVideos()">ค้นหา</button>
+        <p>จำหน่าย ออกแบบ และติดตั้งระบบเสียงกลางแจ้ง ตู้ลำโพง เพาเวอร์แอมป์ และชุดคาราโอเกะระดับมืออาชีพ</p>
+        <div class="btn-group">
+            <a href="https://line.me" target="_blank" class="btn btn-line">ติดต่อทาง LINE</a>
+            <a href="https://facebook.com" target="_blank" class="btn btn-fb">เพจ Facebook</a>
+            <a href="https://youtube.com" target="_blank" class="btn btn-gold">ช่อง YouTube</a>
         </div>
     </header>
 
     <div class="container">
-        <div id="status">กำลังโหลดวิดีโอ...</div>
-        <div class="video-grid" id="videoGrid"></div>
-    </div>
-
-    <!-- หน้าต่างเล่นวิดีโอ -->
-    <div id="videoModal" class="modal" onclick="closeModal(event)">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal(event, true)">&times;</span>
-            <div class="video-wrapper">
-                <iframe id="youtubePlayer" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <h2 class="section-title">บริการของเรา</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🔊 ระบบเสียงกลางแจ้ง</h3>
+                <p>จัดชุดเครื่องเสียงงานอีเวนต์ เวทีคอนเสิร์ต และงานติดตั้งถาวร พร้อมปรับจูนเสียงโดยทีมงานมืออาชีพ</p>
+            </div>
+            <div class="card">
+                <h3>🎤 ชุดคาราโอเกะ</h3>
+                <p>ติดตั้งระบบคาราโอเกะสำหรับบ้าน ร้านอาหาร และห้องจัดเลี้ยง ใช้งานง่าย ค้นหาเพลงสะดวก</p>
+            </div>
+            <div class="card">
+                <h3>🛠️ ให้คำปรึกษาและซ่อมบำรุง</h3>
+                <p>ตรวจเช็ก ปรับปรุงระบบเสียงเดิม และให้คำแนะนำการเลือกใช้อุปกรณ์ให้คุ้มค่าตามงบประมาณ</p>
             </div>
         </div>
     </div>
 
-    <script>
-        // ใส่ API Key ของคุณที่นี่
-        
+    <footer>
+        &copy; 2026 Win AsiaPro Audio. All rights reserved.
+    </footer>
 
-        // กด Enter ในช่องค้นหาได้
-        document.getElementById('searchInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') searchVideos();
-        });
-
-        function searchVideos() {
-            const query = document.getElementById('searchInput').value.trim() || 'เครื่องเสียงกลางแจ้ง';
-            const statusDiv = document.getElementById('status');
-            const gridDiv = document.getElementById('videoGrid');
-
-            statusDiv.style.display = 'block';
-            statusDiv.innerHTML = 'กำลังค้นหาวิดีโอ...';
-            gridDiv.innerHTML = '';
-
-            // ป้องกันระบบแก้ไขโดเมนอัตโนมัติ
-            const apiDomain = ['www', 'googleapis', 'com'].join('.');
-            const url = `https://${apiDomain}/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&maxResults=12&key=${API_KEY}`;
-
-            fetch(url)
-                .then(res => res.json())
-                .then(data => {
-                    if (data.error) {
-                        statusDiv.innerHTML = `<span style="color:#ff5555;">เกิดข้อผิดพลาด: ${data.error.message}</span>`;
-                        return;
-                    }
-                    if (!data.items || data.items.length === 0) {
-                        statusDiv.innerHTML = 'ไม่พบวิดีโอที่ค้นหา';
-                        return;
-                    }
-
-                    statusDiv.style.display = 'none';
-                    data.items.forEach(item => {
-                        const videoId = item.id.videoId;
-                        const title = item.snippet.title;
-                        const channel = item.snippet.channelTitle;
-                        const thumb = item.snippet.thumbnails.high ? item.snippet.thumbnails.high.url : item.snippet.thumbnails.medium.url;
-
-                        const card = document.createElement('div');
-                        card.className = 'video-card';
-                        card.onclick = () => openVideo(videoId);
-                        card.innerHTML = `
-                            <img src="${thumb}" alt="Video Thumbnail">
-                            <div class="video-info">
-                                <h3>${title}</h3>
-                                <span>ช่อง: ${channel}</span>
-                            </div>
-                        `;
-                        gridDiv.appendChild(card);
-                    });
-                })
-                .catch(err => {
-                    statusDiv.innerHTML = `<span style="color:#ff5555;">เชื่อมต่อไม่สำเร็จ: ${err}</span>`;
-                });
-        }
-
-        function openVideo(videoId) {
-            const ytDomain = ['www', 'youtube', 'com'].join('.');
-            document.getElementById('youtubePlayer').src = `https://${ytDomain}/embed/${videoId}?autoplay=1`;
-            document.getElementById('videoModal').style.display = 'flex';
-        }
-
-        function closeModal(event, force = false) {
-            if (force || event.target.id === 'videoModal') {
-                document.getElementById('youtubePlayer').src = '';
-                document.getElementById('videoModal').style.display = 'none';
-            }
-        }
-
-        // โหลดวิดีโอทันทีเมื่อเปิดเว็บ
-        window.onload = searchVideos;
-    </script>
 </body>
 </html>
